@@ -67,14 +67,14 @@ Header | Payload *(optional)*
 
 The used byte order is big-endian.
 
-### Packet Header
+### Header
 
 Every packet contains this header. The payload follows the header. Payload is optional, depends on the Packet Type.
 
 ```C
 typedef struct __attribute__((packed)) srf_dmr_conn_hdr {
-	char protocol_id[6];					// "SRFDMR"
-	uint8_t version;						// 0x00
+	char protocol_id[6];				// "SRFDMR"
+	uint8_t version;					// 0x00
 	srf_dmr_conn_pkt_type_t pkt_type;	// Packet type
 } srf_dmr_conn_hdr_t;					// 8 bytes in total
 ```
@@ -103,7 +103,7 @@ typedef uint8_t srf_dmr_conn_pkt_type_t;
 
 ```C
 typedef struct __attribute__((packed)) srf_dmr_conn_login {
-	uint32_t rpt_id;		// Repeater DMR ID
+	uint32_t rpt_id;	// Repeater DMR ID
 } srf_dmr_conn_login_t;	// 4 bytes in total
 ```
 
@@ -111,7 +111,7 @@ typedef struct __attribute__((packed)) srf_dmr_conn_login {
 
 ```C
 typedef struct __attribute__((packed)) srf_dmr_conn_token {
-	uint8_t token[8];		// 8 bytes of random data
+	uint8_t token[8];	// 8 bytes of random data
 } srf_dmr_conn_token_t;	// 8 bytes in total
 ```
 
@@ -119,7 +119,7 @@ typedef struct __attribute__((packed)) srf_dmr_conn_token {
 
 ```C
 typedef struct __attribute__((packed)) srf_dmr_conn_auth_t {
-	uint8_t hmac[32];		// Hashed Message Auth Code, sha256( token + secret password )
+	uint8_t hmac[32];	// Hashed Message Auth Code, sha256( token + secret password )
 } srf_dmr_conn_auth_t;	// 32 bytes in total
 ```
 
@@ -143,24 +143,24 @@ typedef struct __attribute__((packed)) srf_dmr_conn_config {
 	char location[33];			// Location, null-terminated
 	char description[33];		// Description, null-terminated
 	uint8_t hmac[32];			// Hashed Message Auth Code, sha256 ( token + secret password + all fields of this struct except hmac )
-} srf_dmr_conn_config_t;	// 181 bytes in total
+} srf_dmr_conn_config_t;		// 181 bytes in total
 ```
 
 #### Data
 
 ```C
 typedef struct __attribute__((packed)) srf_dmr_conn_data {
-	uint32_t seq_no;									// Sequence number (starts from 0 and incremented for every data packet for the whole connection)
-	uint32_t dst_id;									// Destination DMR ID
-	uint32_t src_id;									// Source DMR ID
-	uint8_t slot								: 1;	// TDMA slot 0 / TDMA slot 1
+	uint32_t seq_no;								// Sequence number (starts from 0 and incremented for every data packet for the whole connection)
+	uint32_t dst_id;								// Destination DMR ID
+	uint32_t src_id;								// Source DMR ID
+	uint8_t slot							: 1;	// TDMA slot 0 / TDMA slot 1
 	srf_dmr_conn_data_slot_type_t slot_type	: 4;	// Slot type
-	uint8_t call_type							: 1;	// Private = 0; Group = 1
-	uint8_t reserved							: 2;	// Reserved for further use
-	uint8_t rssi								: 7;	// Received signal strength 0x00 = 0 dBm, 0x7f = -127 dB,
-	uint8_t	reserved2							: 1;	// Reserved for further use
-	uint8_t data[33];									// Raw DMR data
-	uint8_t hmac[32];									// Hashed Message Auth Code, sha256 ( token + secret password + all fields of this struct except hmac )
+	uint8_t call_type						: 1;	// Private = 0; Group = 1
+	uint8_t reserved						: 2;	// Reserved for further use
+	uint8_t rssi							: 7;	// Received signal strength 0x00 = 0 dBm, 0x7f = -127 dB,
+	uint8_t	reserved2						: 1;	// Reserved for further use
+	uint8_t data[33];								// Raw DMR data
+	uint8_t hmac[32];								// Hashed Message Auth Code, sha256 ( token + secret password + all fields of this struct except hmac )
 } srf_dmr_conn_data_t;								// 79 bytes in total
 ```
 
