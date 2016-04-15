@@ -1,5 +1,9 @@
 # SharkRF openSPOT HTTP API 1.0 (Draft)
 
+## Modem Settings
+
+### JSON Schema
+
 ```json
 {
   "$schema": "http://json-schema.org/draft-04/schema#",
@@ -146,6 +150,43 @@
         }
       }
     }
+  }
+}
+```
+
+### JSON Sample
+
+```json
+{
+  "mode": "MODEM_MODE_DMR",
+  "submode": "MODEM_SUBMODE_DMR_BS",
+  "modulation_mode": "ADF7021_MODE_4FSK",
+  "rx_frequency": 10,
+  "tx_frequency": 10,
+  "bitrate": 10,
+  "inner_deviation_hz": 10,
+  "tx_power_percent": 0,
+  "tdma_enabled": true,
+  "auto_calibration": true,
+  "tdma_needed_sync_frames_for_tdma_channel_be_valid": 1,
+  "tdma_pit_calibration_wait_for_packets_num": 2,
+  "tdma_pit_calibration_compensation_multiplier": 1.2,
+  "tdma_hang_time_in_ms": 10,
+  "packet_size_in_bits": 288,
+  "recalibrate_temp_diff_in_celsius": 10,
+  "recalibrate_rf_ic_temp_diff_in_celsius": 10,
+  "temp_read_interval_in_sec": 10,
+  "temp_read_delay_in_sec_after_sync_lost": 10,
+  "rssi_avg_sample_count": 5,
+  "sync_words": [
+    "modem_sync_t"
+  ],
+  "sync_word_count": 1,
+  "sync_word_length_in_bits": 32,
+  "sync_word_pos_in_packet_in_bits": 0,
+  "dmr": {
+    "ts_repeat_enabled": false,
+    "cc": 1
   }
 }
 ```
