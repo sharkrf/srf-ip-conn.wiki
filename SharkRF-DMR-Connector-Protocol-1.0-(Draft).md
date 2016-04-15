@@ -62,6 +62,10 @@ Server->Client: Close
 
 ## Packet Structure
 
+The protocol uses UDP as transport layer. Server listens on port 65100 by default.
+
+UDP payload structure:
+
 Header | Payload *(optional)*
 --- | ---
 
