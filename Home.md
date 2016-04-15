@@ -1,1 +1,1 @@
-Welcome to the srf-dmr-conn wiki!
+[SharkRF DMR Connector Protocol 1.0 (Draft)](https://github.com/sharkrf/srf-dmr-conn/wiki/SharkRF-DMR-Connector-Protocol-1.0-(Draft))
