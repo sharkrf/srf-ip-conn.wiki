@@ -201,7 +201,7 @@ typedef uint8_t srf_ip_conn_data_dmr_slot_type_t;
 #define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_VOICE_DATA_F 		= 0x0f,
 ```
 
-#### DSTAR Data *(TBD)*
+#### D-Star Data *(TBD)*
 
 ```C
 typedef struct __attribute__((packed)) srf_ip_conn_data_dstar {
