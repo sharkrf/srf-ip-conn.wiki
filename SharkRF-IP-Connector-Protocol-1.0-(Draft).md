@@ -18,7 +18,7 @@ Client->Server: Config
 Note right of Server: If Config is valid,\nthe server replies with ACK,\n otherwise NAK
 Server->Client: ACK
 -->
-![Login Process Diagram](https://cdn.rawgit.com/akosmarton/002933990ec008ac8909bba674a1473f/raw/ed8262c57e4b6ea04477a5f01e160a19fe85d239/diagram_login_process.svg)
+![Login Process Diagram](https://cdn.rawgit.com/akosmarton/e52fced36f0f7748f2ab6ad52517502a/raw/1941176e04990310842efca9443ff3cd97eb4772/diagram-login.svg)
 
 ### Ping
 
