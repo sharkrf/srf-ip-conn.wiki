@@ -22,7 +22,7 @@ Server->Client: ACK
 
 ### Ping
 
-Client should ping the server periodically at least every 60 seconds after the last packet has sent to the server. No need to send ping if client transmits in this 60 second timeframe, the server only ends the session after 60 seconds of inactivity.
+Client should ping the server periodically at least every 5 seconds after the last packet has sent to the server. No need to send ping if client transmits in this 5 second timeframe, the server only ends the session after 30 seconds of inactivity.
 
 <!---
 participant Client
