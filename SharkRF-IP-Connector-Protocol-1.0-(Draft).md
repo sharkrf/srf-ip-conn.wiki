@@ -88,19 +88,19 @@ typedef struct __attribute__((packed)) srf_ip_conn_hdr {
 ```C
 typedef uint8_t srf_ip_conn_pkt_type_t;
 
-#define SRF_IP_CONN_PKT_TYPE_LOGIN		= 0x00,	// No payload
-#define SRF_IP_CONN_PKT_TYPE_TOKEN		= 0x01,	// Payload: srf_ip_conn_token_t 
-#define SRF_IP_CONN_PKT_TYPE_AUTH 		= 0x02,	// Payload: srf_ip_conn_auth_t
-#define SRF_IP_CONN_PKT_TYPE_ACK 		= 0x03,	// No payload
-#define SRF_IP_CONN_PKT_TYPE_NAK		= 0x04,	// No payload
-#define SRF_IP_CONN_PKT_TYPE_CONFIG		= 0x05,	// Payload: srf_ip_conn_config_t
-#define SRF_IP_CONN_PKT_TYPE_PING 		= 0x06,	// No payload
-#define SRF_IP_CONN_PKT_TYPE_PONG 		= 0x07,	// No payload
-#define SRF_IP_CONN_PKT_TYPE_CLOSE 		= 0x08,	// No payload
-#define SRF_IP_CONN_PKT_TYPE_DATA_RAW 	= 0x09,	// Payload: srf_ip_conn_data_raw_t
-#define SRF_IP_CONN_PKT_TYPE_DATA_DMR 	= 0x0a,	// Payload: srf_ip_conn_data_dmr_t
-#define SRF_IP_CONN_PKT_TYPE_DATA_DSTAR	= 0x0b,	// Payload: srf_ip_conn_data_dstar_t
-#define SRF_IP_CONN_PKT_TYPE_DATA_YSF 	= 0x0c,	// Payload: srf_ip_conn_data_ysf_t
+#define SRF_IP_CONN_PKT_TYPE_LOGIN                0x00  // No payload
+#define SRF_IP_CONN_PKT_TYPE_TOKEN                0x01  // Payload: srf_ip_conn_token_t 
+#define SRF_IP_CONN_PKT_TYPE_AUTH                 0x02  // Payload: srf_ip_conn_auth_t
+#define SRF_IP_CONN_PKT_TYPE_ACK                  0x03  // No payload
+#define SRF_IP_CONN_PKT_TYPE_NAK                  0x04  // No payload
+#define SRF_IP_CONN_PKT_TYPE_CONFIG               0x05  // Payload: srf_ip_conn_config_t
+#define SRF_IP_CONN_PKT_TYPE_PING                 0x06  // No payload
+#define SRF_IP_CONN_PKT_TYPE_PONG                 0x07  // No payload
+#define SRF_IP_CONN_PKT_TYPE_CLOSE                0x08  // No payload
+#define SRF_IP_CONN_PKT_TYPE_DATA_RAW             0x09  // Payload: srf_ip_conn_data_raw_t
+#define SRF_IP_CONN_PKT_TYPE_DATA_DMR             0x0a  // Payload: srf_ip_conn_data_dmr_t
+#define SRF_IP_CONN_PKT_TYPE_DATA_DSTAR           0x0b  // Payload: srf_ip_conn_data_dstar_t
+#define SRF_IP_CONN_PKT_TYPE_DATA_YSF             0x0c  // Payload: srf_ip_conn_data_ysf_t
 ```
 
 ### Payload Types
@@ -185,19 +185,19 @@ typedef struct __attribute__((packed)) srf_ip_conn_data_dmr {
 ```C
 typedef uint8_t srf_ip_conn_data_dmr_slot_type_t;
 
-#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_UNKNOWN 				= 0x00;
-#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_VOICE_LC_HDR 		= 0x01,
-#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_TERMINATOR_WITH_LC	= 0x02,
-#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_CSBK 				= 0x03,
-#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_DATA_HDR 			= 0x04,
-#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_RATE_12_DATA 		= 0x05,
-#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_RATE_34_DATA 		= 0x06,
-#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_VOICE_DATA_A 		= 0x0a,
-#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_VOICE_DATA_B 		= 0x0b,
-#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_VOICE_DATA_C 		= 0x0c,
-#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_VOICE_DATA_D 		= 0x0d,
-#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_VOICE_DATA_E 		= 0x0e,
-#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_VOICE_DATA_F 		= 0x0f,
+#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_UNKNOWN                  0x00
+#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_VOICE_LC_HDR             0x01
+#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_TERMINATOR_WITH_LC       0x02
+#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_CSBK                     0x03
+#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_DATA_HDR                 0x04
+#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_RATE_12_DATA             0x05
+#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_RATE_34_DATA             0x06
+#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_VOICE_DATA_A             0x0a
+#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_VOICE_DATA_B             0x0b
+#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_VOICE_DATA_C             0x0c
+#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_VOICE_DATA_D             0x0d
+#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_VOICE_DATA_E             0x0e
+#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_VOICE_DATA_F             0x0f
 ```
 
 #### D-STAR Data
