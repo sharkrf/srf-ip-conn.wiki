@@ -155,12 +155,11 @@ typedef struct __attribute__((packed)) srf_ip_conn_config {
 ```C
 typedef struct __attribute__((packed)) srf_ip_conn_data_raw {
 	uint32_t seq_no;									// Sequence number (starts from 0 and incremented for every data packet for the whole connection)
-	uint8_t rssi								: 7;	// Received signal strength 0x00 = 0 dBm, 0x7f = -127 dB,
-	uint8_t	reserved							: 2;	// Reserved for further use
-	uint8_t length;								: 7		// Length of raw data in bytes
-	uint8_t data[127];									// Raw data
+	int8_t rssi_dbm;									// Received signal strength
+	uint8_t length;										// Length of raw data in bytes
+	uint8_t data[128];									// Raw data
 	uint8_t hmac[32];									// Hashed Message Auth Code, sha256 ( token + secret password + all fields of this struct except hmac )
-} srf_ip_conn_data_raw_t;								// 165 bytes in total
+} srf_ip_conn_data_raw_t;								// 166 bytes in total
 ```
 
 #### DMR Data
@@ -171,13 +170,13 @@ typedef struct __attribute__((packed)) srf_ip_conn_data_dmr {
 	uint8_t dst_id[3];									// Destination DMR ID
 	uint8_t src_id[3];									// Source DMR ID
 	uint8_t slot								: 1;	// TDMA slot 0 / TDMA slot 1
-	srf_ip_conn_data_dmr_slot_type_t slot_type	: 4;	// Slot type
-	uint8_t color_code							: 4;	// Color code
 	uint8_t call_type							: 1;	// Private = 0; Group = 1
-	uint8_t rssi								: 7;	// Received signal strength 0x00 = 0 dBm, 0x7f = -127 dB,
-	uint8_t	reserved							: 7;	// Reserved for further use
-	uint8_t data[33];									// Raw DMR data
-	uint8_t hmac[32];									// Hashed Message Auth Code, sha256 ( token + secret password + all fields of this struct except hmac )
+	uint8_t reserved							: 6;
+	srf_ip_conn_data_dmr_slot_type_t slot_type				: 4;	// Slot type
+	uint8_t color_code							: 4;	// Color code
+	int8_t rssi_dbm;								// Received signal strength
+	uint8_t data[33];								// Raw DMR data
+	uint8_t hmac[32];								// Hashed Message Auth Code, sha256 ( token + secret password + all fields of this struct except hmac )
 } srf_ip_conn_data_dmr_t;								// 78 bytes in total
 ```
 
@@ -186,11 +185,11 @@ typedef struct __attribute__((packed)) srf_ip_conn_data_dmr {
 ```C
 typedef uint8_t srf_ip_conn_data_dmr_slot_type_t;
 
-#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_UNKNOWN 				= 0x00;
+#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_UNKNOWN 			= 0x00;
 #define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_VOICE_LC_HDR 		= 0x01,
 #define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_TERMINATOR_WITH_LC	= 0x02,
-#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_CSBK 				= 0x03,
-#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_DATA_HDR 			= 0x04,
+#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_CSBK 			= 0x03,
+#define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_DATA_HDR 		= 0x04,
 #define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_RATE_12_DATA 		= 0x05,
 #define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_RATE_34_DATA 		= 0x06,
 #define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_VOICE_DATA_A 		= 0x0a,
