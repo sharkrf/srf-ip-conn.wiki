@@ -172,11 +172,11 @@ typedef struct __attribute__((packed)) srf_ip_conn_data_dmr {
 	uint8_t slot								: 1;	// TDMA slot 0 / TDMA slot 1
 	uint8_t call_type							: 1;	// Private = 0; Group = 1
 	uint8_t reserved							: 6;
-	srf_ip_conn_data_dmr_slot_type_t slot_type				: 4;	// Slot type
+	srf_ip_conn_data_dmr_slot_type_t slot_type		: 4;	// Slot type
 	uint8_t color_code							: 4;	// Color code
-	int8_t rssi_dbm;								// Received signal strength
-	uint8_t data[33];								// Raw DMR data
-	uint8_t hmac[32];								// Hashed Message Auth Code, sha256 ( token + secret password + all fields of this struct except hmac )
+	int8_t rssi_dbm;									// Received signal strength
+	uint8_t data[33];									// Raw DMR data
+	uint8_t hmac[32];									// Hashed Message Auth Code, sha256 ( token + secret password + all fields of this struct except hmac )
 } srf_ip_conn_data_dmr_t;								// 78 bytes in total
 ```
 
