@@ -80,7 +80,7 @@ typedef struct __attribute__((packed)) srf_ip_conn_hdr {
 	char protocol_id[6];				// "SRFIPC"
 	uint8_t version;					// 0x00
 	srf_ip_conn_pkt_type_t pkt_type;	// Packet type
-} srf_ip_conn_hdr_t;					// 8 bytes in total
+} srf_ip_conn_hdr_t;					// 8 bytes total
 ```
 
 #### Packet Types
@@ -110,7 +110,7 @@ typedef uint8_t srf_ip_conn_pkt_type_t;
 ```C
 typedef struct __attribute__((packed)) srf_ip_conn_login {
 	uint32_t rpt_id;	// Repeater ID
-} srf_ip_conn_login_t;	// 4 bytes in total
+} srf_ip_conn_login_t;	// 4 bytes total
 ```
 
 #### Token
@@ -118,7 +118,7 @@ typedef struct __attribute__((packed)) srf_ip_conn_login {
 ```C
 typedef struct __attribute__((packed)) srf_ip_conn_token {
 	uint8_t token[8];	// 8 bytes of random data
-} srf_ip_conn_token_t;	// 8 bytes in total
+} srf_ip_conn_token_t;	// 8 bytes total
 ```
 
 #### Authentication
@@ -126,7 +126,7 @@ typedef struct __attribute__((packed)) srf_ip_conn_token {
 ```C
 typedef struct __attribute__((packed)) srf_ip_conn_auth_t {
 	uint8_t hmac[32];	// Hashed Message Auth Code, sha256( token + secret password )
-} srf_ip_conn_auth_t;	// 32 bytes in total
+} srf_ip_conn_auth_t;	// 32 bytes total
 ```
 
 #### Config
@@ -147,7 +147,7 @@ typedef struct __attribute__((packed)) srf_ip_conn_config {
 	char location[33];			// Location, null-terminated
 	char description[33];		// Description, null-terminated
 	uint8_t hmac[32];			// Hashed Message Auth Code, sha256 ( token + secret password + all fields of this struct except hmac )
-} srf_ip_conn_config_t;			// 181 bytes in total
+} srf_ip_conn_config_t;			// 181 bytes total
 ```
 
 #### Raw Data
@@ -159,7 +159,7 @@ typedef struct __attribute__((packed)) srf_ip_conn_data_raw {
 	uint8_t length;										// Length of raw data in bytes
 	uint8_t data[128];									// Raw data
 	uint8_t hmac[32];									// Hashed Message Auth Code, sha256 ( token + secret password + all fields of this struct except hmac )
-} srf_ip_conn_data_raw_t;								// 166 bytes in total
+} srf_ip_conn_data_raw_t;								// 166 bytes total
 ```
 
 #### DMR Data
@@ -177,7 +177,7 @@ typedef struct __attribute__((packed)) srf_ip_conn_data_dmr {
 	int8_t rssi_dbm;									// Received signal strength
 	uint8_t data[33];									// Raw DMR data
 	uint8_t hmac[32];									// Hashed Message Auth Code, sha256 ( token + secret password + all fields of this struct except hmac )
-} srf_ip_conn_data_dmr_t;								// 78 bytes in total
+} srf_ip_conn_data_dmr_t;								// 78 bytes total
 ```
 
 ##### Slot Types
@@ -200,12 +200,30 @@ typedef uint8_t srf_ip_conn_data_dmr_slot_type_t;
 #define	SRF_IP_CONN_DATA_DMR_SLOT_TYPE_VOICE_DATA_F 		= 0x0f,
 ```
 
-#### D-Star Data *(TBD)*
+#### D-STAR Data
 
 ```C
 typedef struct __attribute__((packed)) srf_ip_conn_data_dstar {
-	// TBD
-} srf_ip_conn_data_dstar_t;
+    uint32_t seq_no;                                     // Sequence number (starts from 0 and incremented for every data packet for the whole connection)
+    uint8_t dst_callsign[9];                             // Destination callsign, null-terminated
+    uint8_t src_callsign[9];                             // Source callsign, null-terminated
+    uint8_t src_callsign_suffix[5];                      // Source callsign suffix, null-terminated
+    int8_t rssi_dbm;                                     // Received signal strength
+    uint8_t packet_count;                                // Number of D-STAR packets in current packet, max 9
+    srf_ip_conn_data_dstar_packet_type_t packet_types[9] // Type of each packet in the current packet
+    uint8_t data[108];                                   // Raw D-STAR packet data (12 bytes * 9 packets)
+    uint8_t hmac[32];                                    // Hashed Message Auth Code, sha256 ( token + secret password + all fields of this struct except hmac )
+} srf_ip_conn_data_dstar_t;                              // 178 bytes total
+```
+
+##### Packet types
+
+```C
+typedef uint8_t srf_ip_conn_data_dstar_packet_type_t;
+
+#define SRF_IP_CONN_DATA_DSTAR_PACKET_TYPE_DATA          0x00
+#define SRF_IP_CONN_DATA_DSTAR_PACKET_TYPE_CALL_START    0x01
+#define SRF_IP_CONN_DATA_DSTAR_PACKET_TYPE_CALL_END      0x02
 ```
 
 #### Yaesu System Fusion Data *(TBD)*
